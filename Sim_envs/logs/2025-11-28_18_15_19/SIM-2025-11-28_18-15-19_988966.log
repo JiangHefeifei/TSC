@@ -1,0 +1,4 @@
+2025-11-28T18:15:20.275449-0800 | DEBUG  | tshub.tshub_env3d.vis3d_sumonet_convert.sumonet_to_tshub3d:_compute_road_polygons:112 - SIM: Skipping dead_end-type node with <= 2 vertices
+2025-11-28T18:15:20.275449-0800 | DEBUG  | tshub.tshub_env3d.vis3d_sumonet_convert.sumonet_to_tshub3d:_compute_road_polygons:112 - SIM: Skipping dead_end-type node with <= 2 vertices
+2025-11-28T18:15:20.275449-0800 | DEBUG  | tshub.tshub_env3d.vis3d_sumonet_convert.sumonet_to_tshub3d:_compute_road_polygons:112 - SIM: Skipping dead_end-type node with <= 2 vertices
+2025-11-28T18:15:20.275449-0800 | DEBUG  | tshub.tshub_env3d.vis3d_sumonet_convert.sumonet_to_tshub3d:_compute_road_polygons:112 - SIM: Skipping dead_end-type node with <= 2 vertices
