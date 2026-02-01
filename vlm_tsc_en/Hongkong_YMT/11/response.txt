@@ -1,0 +1,83 @@
+-->Scene Understand Agent response for Scene-0:
+[ANSWER]
+{
+    "congestion_level": "Low",
+    "special_vehicles": [False]
+}
+-----
+
+
+
+
+-->Scene Understand Agent response for Scene-1:
+[ANSWER]
+```json
+{
+    "congestion_level": "Medium",
+    "special_vehicles": [True]
+}
+```
+-----
+
+
+
+
+-->Scene Understand Agent response for Scene-2:
+[ANSWER]
+{
+    "congestion_level": "Low",
+    "special_vehicles": [True]
+}
+-----
+
+
+
+
+-->Scene Understand Agent response for Scene-3:
+[ANSWER]
+{
+    "congestion_level": "High",
+    "special_vehicles": [False]
+}
+-----
+
+
+
+
+-->Scene Analysis Agent response:
+[ANSWER]
+Special traffic condition
+-----
+
+
+
+
+-->Mode Select Agent response:
+[ANSWER]
+Emergency Case Decision Agent
+-----
+
+
+
+
+-->Mode Select Agent response:
+[ANSWER]
+The system detects confirmed emergency vehicles in **Phase-0** and **Phase-3** (both marked with `special_vehicles = [True]`). Per protocol, the signal must **prioritize emergency vehicle passage immediately**. Since traffic signals cannot activate multiple phases simultaneously, the system will:  
+
+1. **First activate Phase-0** (emergency vehicles confirmed here), ensuring unimpeded passage.  
+2. **Follow with Phase-3** (emergency vehicles confirmed here), allowing safe progression after Phase-0.  
+
+After resolving emergency priority:  
+- **Phase-2** (low congestion, no emergency vehicles) will be prioritized next to minimize disruption.  
+- **Phase-1** (high congestion, no emergency vehicles) will follow after Phase-2, optimizing flow while maintaining safety.  
+
+This sequence ensures emergency vehicles receive **uninterrupted access** while systematically addressing remaining congestion without compromising traffic safety.  
+
+**Final Decision**: Activate **Phase-0 → Phase-3 → Phase-2 → Phase-1** to prioritize emergency vehicles and optimize traffic flow.
+[ANSWER]
+{"decision": "Phase-0", "explanation": "Phase-0 contains confirmed emergency vehicles (special_vehicles = [True]) which must be prioritized per the rules. Activating Phase-0 first ensures emergency vehicles receive unimpeded passage while adhering to the valid traffic phase options."}
+-----
+
+
+
+

@@ -1,0 +1,123 @@
+-->Scene Understand Agent response for Scene-0:
+[ANSWER]
+{
+    "congestion_level": "Low",
+    "special_vehicles": [False]
+}
+-----
+
+
+
+
+-->Scene Understand Agent response for Scene-1:
+[ANSWER]
+```json
+{
+    "congestion_level": "Medium",
+    "special_vehicles": [True]
+}
+```
+-----
+
+
+
+
+-->Scene Understand Agent response for Scene-2:
+[ANSWER]
+```json
+{
+    "congestion_level": "Medium",
+    "special_vehicles": [True]
+}
+```
+-----
+
+
+
+
+-->Scene Understand Agent response for Scene-3:
+[ANSWER]
+{
+    "congestion_level": "High",
+    "special_vehicles": [True]
+}
+-----
+
+
+
+
+-->Scene Analysis Agent response:
+[ANSWER]
+Special traffic condition
+-----
+
+
+
+
+-->Mode Select Agent response:
+[ANSWER]
+Emergency Case Decision Agent
+-----
+
+
+
+
+-->Mode Select Agent response:
+[ANSWER]
+As a traffic police officer with real-time visibility into all phases, I have analyzed the current status and applied the priority rules strictly. Here’s my decision breakdown:
+
+---
+
+### **Critical Assessment of Current Conditions**
+| Phase | Congestion Level | Emergency Vehicle Presence | Priority Status |
+|-------|--------------------|-----------------------------|-----------------|
+| Phase-1 | **High** | **Confirmed** | **EXTREME PRIORITY** (emergency vehicle + highest congestion) |
+| Phase-0 | Medium | **Confirmed** | **HIGH PRIORITY** (emergency vehicle) |
+| Phase-3 | Medium | **Confirmed** | **HIGH PRIORITY** (emergency vehicle) |
+| Phase-2 | Low | **None** | **Standard flow** (no priority needed) |
+
+**Key Observations**:
+1. **Emergency vehicles are confirmed in 3 phases** (0, 1, 3), meaning they currently have the right-of-way. This overrides all congestion levels.
+2. **Phase-1 has the highest urgency** (high congestion + emergency vehicle present). This phase must be cleared *first* to prevent collisions or gridlock.
+3. Phase-2 has no emergency vehicles and minimal congestion — this is the only "non-priority" phase for optimization.
+
+---
+
+### **Traffic Signal Decision**
+**Immediate Action**:  
+**Activate Phase-1 (emergency vehicle priority) for 30 seconds** (standard emergency override duration). This ensures the highest-risk vehicle clears the intersection safely before congestion escalates.
+
+**Follow-up Sequence** (after Phase-1 clears):  
+1. **Phase-0** (emergency vehicle) → **25 seconds** (to clear the next critical emergency vehicle).  
+2. **Phase-3** (emergency vehicle) → **20 seconds** (to complete all emergency vehicle passes).  
+3. **Phase-2** (standard flow) → **45 seconds** (optimized for low congestion with no emergency interruptions).  
+
+**Why this sequence?**  
+- Emergency vehicles take precedence over congestion levels (per your rules). Phase-1 has the highest risk, so it gets *first priority*.  
+- After all emergency vehicles pass, Phase-2 (lowest congestion) gets the longest green to minimize downstream disruption.  
+- This avoids "scheduling" emergencies in the same phase (real-world systems ensure one emergency vehicle per phase at a time).
+
+---
+
+### **Rationale for Avoiding Common Pitfalls**
+- **No "congestion-first" optimization here**: Since emergency vehicles are confirmed in multiple phases, I **cannot** optimize flow for general traffic (your rule: *"prioritize emergency vehicles first"*).  
+- **No phase conflicts**: The sequence ensures emergency vehicles don’t block each other (e.g., Phase-0 and Phase-3 are separate directions).  
+- **Realistic timing**: Emergency vehicles typically need 20–30 seconds to clear intersections; the durations here account for this without overloading the system.
+
+---
+
+### **Final Confirmation of Compliance**
+✅ **Emergency vehicles prioritized**: All phases with confirmed emergency vehicles (0, 1, 3) received immediate and explicit right-of-way.  
+✅ **Congestion minimized**: Phase-2 (low congestion) got minimal interference after emergencies cleared.  
+✅ **Safety first**: The highest-risk phase (Phase-1) was cleared *before* other phases, preventing potential collisions.
+
+**Action taken**: *Phase-1 green for 30 seconds, then sequential Phase-0 → Phase-3 → Phase-2*. I will monitor for 15 seconds post-sequence to confirm emergency vehicles have passed before returning to standard flow.
+
+This decision complies with all rules and ensures the intersection remains safe and efficient. Ready for real-time updates. 🚦
+[ANSWER]
+{"decision": "Phase-1", "explanation": "The current status shows Phase-1 has a confirmed emergency vehicle and the highest congestion level (High), so it must be prioritized to ensure safety and prevent potential collisions."}
+-----
+
+
+
+

@@ -1,0 +1,89 @@
+-->Scene Understand Agent response for Scene-0:
+[ANSWER]
+```json
+{
+    "congestion_level": "Medium",
+    "special_vehicles": [True]
+}
+```
+-----
+
+
+
+
+-->Scene Understand Agent response for Scene-1:
+[ANSWER]
+```json
+{
+    "congestion_level": "Low",
+    "special_vehicles": [True]
+}
+```
+-----
+
+
+
+
+-->Scene Understand Agent response for Scene-2:
+[ANSWER]
+```json
+{
+    "congestion_level": "Low",
+    "special_vehicles": [True]
+}
+```
+-----
+
+
+
+
+-->Scene Understand Agent response for Scene-3:
+[ANSWER]
+{
+    "congestion_level": "Low",
+    "special_vehicles": [False]
+}
+-----
+
+
+
+
+-->Scene Analysis Agent response:
+[ANSWER]
+Special traffic condition
+-----
+
+
+
+
+-->Mode Select Agent response:
+[ANSWER]
+Emergency Case Decision Agent
+-----
+
+
+
+
+-->Mode Select Agent response:
+[ANSWER]
+Based on the provided phase status information, the traffic signal system prioritizes phases with emergency vehicles (indicated by `"special_vehicles": [True]`) over all other phases, as emergency vehicles take precedence in traffic control. 
+
+- **Phase-0**: `"congestion_level": "Low"`, `"special_vehicles": [True]`  
+- **Phase-1**: `"congestion_level": "Low"`, `"special_vehicles": [False]` (no emergency vehicle)  
+- **Phase-2**: `"congestion_level": "Medium"`, `"special_vehicles": [True]`  
+- **Phase-3**: `"congestion_level": "Low"`, `"special_vehicles": [True]`  
+
+Since **Phase-2 has the highest congestion level ("Medium") among the phases with emergency vehicles**, it is prioritized to ensure rapid clearance of the congestion for the emergency vehicle. This decision aligns with traffic engineering best practices, where higher congestion levels (e.g., "Medium") are addressed first in emergency scenarios to minimize delays and ensure safety.
+
+**Next phase to run: Phase-2**  
+
+This action directly follows the traffic rule: "if any confirmed emergency vehicles are present in a phase, prioritize that phase." The congestion level ("Medium" for Phase-2) is used to select the most critical phase for emergency handling, as it indicates the greatest need for immediate response. 
+
+*Note: If multiple emergency vehicles exist, systems typically use vehicle priority (e.g., fire trucks > police > ambulances), but since the data does not specify vehicle types, congestion level provides the optimal secondary criteria for this decision.*
+[ANSWER]
+{"decision": "Phase-2", "explanation": "The current decision prioritizes Phase-2 as it contains emergency vehicles (special_vehicles: True) and exhibits the highest congestion level (Medium) among all phases with emergency vehicles, aligning with the rule to prioritize emergency vehicle presence while addressing critical congestion."}
+-----
+
+
+
+

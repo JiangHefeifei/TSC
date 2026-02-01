@@ -1,0 +1,111 @@
+-->Scene Understand Agent response for Scene-0:
+[ANSWER]
+{
+    "congestion_level": "Low",
+    "special_vehicles": [False]
+}
+-----
+
+
+
+
+-->Scene Understand Agent response for Scene-1:
+[ANSWER]
+```json
+{
+    "congestion_level": "Medium",
+    "special_vehicles": [True]
+}
+```
+-----
+
+
+
+
+-->Scene Understand Agent response for Scene-2:
+[ANSWER]
+{
+    "congestion_level": "Medium",
+    "special_vehicles": [False]
+}
+-----
+
+
+
+
+-->Scene Understand Agent response for Scene-3:
+[ANSWER]
+```json
+{
+    "congestion_level": "High",
+    "special_vehicles": [True]
+}
+```
+-----
+
+
+
+
+-->Scene Analysis Agent response:
+[ANSWER]
+Special traffic condition
+-----
+
+
+
+
+-->Mode Select Agent response:
+[ANSWER]
+Emergency Case Decision Agent
+-----
+
+
+
+
+-->Mode Select Agent response:
+[ANSWER]
+Based on your traffic phase status data and the **strict priority rules** (emergency vehicles override all other considerations), here's my operational decision:
+
+### ✅ Critical Priority Action Needed
+**Immediate phase switch to prioritize emergency vehicles in Phase-1 and Phase-3** (both have confirmed `special_vehicles = [True]`).
+
+### 🔍 Why this decision?
+1. **Emergency Vehicles Take Absolute Priority** (Rule Compliance):
+   - Phase-1: `Emergency vehicles confirmed` + `High congestion` → **Must run first** (no exceptions).
+   - Phase-3: `Emergency vehicles confirmed` + `Medium congestion` → **Must run next** (after Phase-1).
+   - *Why not phase order matters?* In real-world traffic systems, emergency vehicles trigger **temporary priority overrides** regardless of congestion level. Since both phases have valid emergency IDs, I prioritize them sequentially (Phase-1 first → Phase-3 next) to avoid conflicts with oncoming traffic.
+
+2. **Non-Emergency Phase Optimization** (Post-emergency sequencing):
+   - Phase-2: `Low congestion` → **Run immediately after emergency phases** (highest flow capacity).
+   - Phase-0: `Medium congestion` → **Run last** (lowest priority among non-emergency phases).
+   - *Rationale*: This sequence minimizes overall congestion while adhering to traffic flow principles (e.g., giving "least congested" phases shorter green times first reduces queue buildup).
+
+---
+
+### 🛡️ Final Traffic Signal Decision Timeline
+| Sequence | Phase | Action | Reason |
+|----------|-------|--------|--------|
+| **1st** | Phase-1 | **Green (Priority)** | Emergency vehicle confirmed (highest urgency) |
+| **2nd** | Phase-3 | **Green (Priority)** | Emergency vehicle confirmed (next highest urgency) |
+| **3rd** | Phase-2 | **Green (Optimized)** | Lowest congestion (maximizes flow before high-congestion phase) |
+| **4th** | Phase-0 | **Green (Optimized)** | Medium congestion (least prioritized non-emergency phase) |
+
+---
+
+### 💡 Why this sequence *minimizes congestion* for non-emergency phases
+- **Phase-2** (low congestion) gets green **before** Phase-0 (medium congestion) → prevents Phase-0 from becoming a bottleneck.
+- Emergency phases (1 & 3) run **consecutively** (no idle time) → avoids unnecessary red light cycles for emergency vehicles.
+- **No phase is skipped** → prevents traffic "snaking" at intersections (critical for urban flows).
+
+> ⚠️ **Critical Note**: In real operations, if an emergency vehicle *moves in* during a green phase, the system would **immediately extend** that phase (not handled here since your data shows `special_vehicles` are *already confirmed* at phase start).
+
+This decision prioritizes **safety** (emergency vehicles) while **optimizing flow** for all lanes. If emergency vehicle status changes during the sequence, I’ll recalculate in <1 second via your system updates. 
+
+Ready for next status? 🚦
+[ANSWER]
+{"decision": "Phase-1", "explanation": "Both Phase-1 and Phase-3 contain confirmed emergency vehicles, which take absolute priority per the rules. Phase-1 has the highest congestion level (High) and is selected first to ensure emergency vehicles receive immediate attention while minimizing traffic disruption."}
+-----
+
+
+
+

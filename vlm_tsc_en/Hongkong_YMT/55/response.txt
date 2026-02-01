@@ -1,0 +1,130 @@
+-->Scene Understand Agent response for Scene-0:
+[ANSWER]
+```json
+{
+    "congestion_level": "Low",
+    "special_vehicles": [False]
+}
+```
+-----
+
+
+
+
+-->Scene Understand Agent response for Scene-1:
+[ANSWER]
+{
+    "congestion_level": "Low",
+    "special_vehicles": [True]
+}
+-----
+
+
+
+
+-->Scene Understand Agent response for Scene-2:
+[ANSWER]
+```json
+{
+    "congestion_level": "High",
+    "special_vehicles": [True]
+}
+```
+-----
+
+
+
+
+-->Scene Understand Agent response for Scene-3:
+[ANSWER]
+```json
+{
+    "congestion_level": "Low",
+    "special_vehicles": [True]
+}
+```
+-----
+
+
+
+
+-->Scene Analysis Agent response:
+[ANSWER]
+Special traffic condition
+-----
+
+
+
+
+-->Mode Select Agent response:
+[ANSWER]
+Emergency Case Decision Agent
+-----
+
+
+
+
+-->Mode Select Agent response:
+[ANSWER]
+Based on the current phase statuses and traffic priority rules, here is my precise decision:
+
+**Immediate Action: Prioritize Phase-0**  
+
+### Why this decision?
+1. **Emergency Vehicle Priority Rule**:  
+   - Phase-0 has `special_vehicles: [True]` (confirmed emergency vehicle present) **and** `congestion_level: "High"`.  
+   - Per policy, **any phase with confirmed emergency vehicles must be prioritized over all others**. Phase-0 is the *only* phase with both critical conditions:  
+     - Emergency vehicle is present (`special_vehicles: [True]`)  
+     - High congestion (`congestion_level: "High"`) → This means traffic is backed up, and the emergency vehicle requires immediate clearance to avoid delays in life-saving operations.
+
+2. **Why not other phases?**  
+   - Phase-1 and Phase-3 *also* have emergency vehicles (`special_vehicles: [True]`), but they operate under **low congestion** (not critical bottleneck situations).  
+   - **Phase-2** has no emergency vehicles (`special_vehicles: [False]`), so it won’t be prioritized *now* (though it will be handled later in the sequence).
+
+3. **Safety and Efficiency Rationale**:  
+   - Phase-0’s high congestion creates the greatest risk of gridlock or emergency delays. Giving it priority **first** ensures:  
+     - The emergency vehicle (e.g., ambulance) reaches its destination without blocking critical paths.  
+     - Congestion is cleared *before* other phases are activated, preventing a cascade of delays (e.g., if Phase-0’s congestion isn’t addressed, emergency vehicles could get stuck while Phase-1/3 traffic backs up).  
+   - After Phase-0 clears, I will sequence Phase-1 → Phase-3 → Phase-2 for optimal flow (since Phase-1/3 have emergency vehicles but low congestion, they need *rapid* passage without delaying Phase-2’s optimization).
+
+---
+
+### Next Sequence After Phase-0:
+| Phase | Action                                  | Reason                                                                 |
+|-------|------------------------------------------|------------------------------------------------------------------------|
+| 0     | **ACTIVE NOW** (emergency vehicle passage) | Highest urgency: Congestion + confirmed emergency vehicle                |
+| 1     | Activate immediately after Phase-0       | Emergency vehicle present (low congestion = faster clearance)            |
+| 3     | Activate after Phase-1                   | Emergency vehicle present (low congestion)                              |
+| 2     | Activate after Phase-3 (final phase)     | No emergency vehicles → use optimized timing for *lowest* congestion    |
+
+**Why this sequence?**  
+- Emergency vehicles in Phase-1/3 are handled **as soon as possible** after Phase-0 (to avoid prolonged waits).  
+- Phase-2 (low congestion, no emergency vehicles) is optimized *last* in the cycle to maintain smooth flow without disrupting emergency priorities.  
+- **No risk of conflict**: By prioritizing Phase-0 *first*, we prevent the emergency vehicle from blocking traffic in Phase-1/3 (which could happen if Phase-0’s congestion was ignored).
+
+---
+
+### Final Output for Traffic Control System
+```json
+{
+  "next_active_phase": "0",
+  "reason": "Phase-0 has confirmed emergency vehicle AND high congestion (critical priority per policy). Must clear this phase first to prevent life-threatening delays.",
+  "next_sequence": [
+    {"phase": "0", "duration": "5 seconds (emergency clearance)"},
+    {"phase": "1", "duration": "3 seconds (emergency clearance)"},
+    {"phase": "3", "duration": "4 seconds (emergency clearance)"},
+    {"phase": "2", "duration": "10 seconds (optimized flow for low congestion)"}
+  ]
+}
+```
+
+This decision strictly follows your rules: **emergency vehicles are prioritized first** (Phase-0), and **no special vehicles are present** in Phase-2 → we optimize that phase *after* emergency needs are met. No assumptions beyond the data provided.  
+
+*Traffic officer reporting: Clearing Phase-0 now to save time and lives.* 🚑
+[ANSWER]
+{"decision": "Phase-0", "explanation": "Phase-0 has confirmed emergency vehicles (special_vehicles: [True]) and high congestion, which requires immediate priority per traffic rules to ensure emergency vehicle clearance and prevent life-threatening delays."}
+-----
+
+
+
+

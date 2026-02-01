@@ -1,0 +1,82 @@
+-->Scene Understand Agent response for Scene-0:
+[ANSWER]
+```json
+{
+    "congestion_level": "Low",
+    "special_vehicles": [True]
+}
+```
+-----
+
+
+
+
+-->Scene Understand Agent response for Scene-1:
+[ANSWER]
+```json
+{
+    "congestion_level": "Medium",
+    "special_vehicles": [True]
+}
+```
+-----
+
+
+
+
+-->Scene Understand Agent response for Scene-2:
+[ANSWER]
+{
+    "congestion_level": "Low",
+    "special_vehicles": [True]
+}
+-----
+
+
+
+
+-->Scene Understand Agent response for Scene-3:
+[ANSWER]
+{
+    "congestion_level": "Low",
+    "special_vehicles": [False]
+}
+-----
+
+
+
+
+-->Scene Analysis Agent response:
+[ANSWER]
+Special traffic condition
+-----
+
+
+
+
+-->Mode Select Agent response:
+[ANSWER]
+Emergency Case Decision Agent
+-----
+
+
+
+
+-->Mode Select Agent response:
+[ANSWER]
+The traffic signal will prioritize the phases with emergency vehicles present (Phase-0, Phase-2, and Phase-3), as confirmed by their `special_vehicles: [True]` status. According to traffic signal protocols for emergency priority:  
+
+1. **Immediate next action**: Activate **Phase-0** to allow emergency vehicles (e.g., ambulances, police) to proceed first. This is the earliest phase with clear emergency priority and low congestion (to minimize delays).  
+2. **Follow-up sequence**: After Phase-0 clears, activate **Phase-2** (next emergency phase with low congestion), then **Phase-3** (emergency phase with medium congestion, prioritized due to emergency presence).  
+3. **Final sequence**: Once all emergency phases complete, transition to **Phase-1** (the only non-emergency phase with low congestion).  
+
+This decision ensures emergency vehicles receive immediate access while maintaining traffic flow efficiency. The congestion level (`"Low"` for Phases 0 and 2; `"Medium"` for Phase-3) is **irrelevant** here, as emergency priority overrides all other conditions.  
+
+**Final decision**: Activate **Phase-0** next to prioritize emergency vehicles.
+[ANSWER]
+{"decision": "Phase-0", "explanation": "Phase-0 has confirmed emergency vehicles present (special_vehicles: [True]), so it is prioritized to ensure emergency vehicles receive immediate access as per the emergency vehicle priority rule."}
+-----
+
+
+
+

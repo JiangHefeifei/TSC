@@ -1,0 +1,86 @@
+-->Scene Understand Agent response for Scene-0:
+[ANSWER]
+```json
+{
+    "congestion_level": "Medium",
+    "special_vehicles": [True]
+}
+```
+-----
+
+
+
+
+-->Scene Understand Agent response for Scene-1:
+[ANSWER]
+{
+    "congestion_level": "Low",
+    "special_vehicles": [True]
+}
+-----
+
+
+
+
+-->Scene Understand Agent response for Scene-2:
+[ANSWER]
+```json
+{
+    "congestion_level": "High",
+    "special_vehicles": [True]
+}
+```
+-----
+
+
+
+
+-->Scene Understand Agent response for Scene-3:
+[ANSWER]
+```json
+{
+    "congestion_level": "Low",
+    "special_vehicles": [False]
+}
+```
+-----
+
+
+
+
+-->Scene Analysis Agent response:
+[ANSWER]
+Special traffic condition
+-----
+
+
+
+
+-->Mode Select Agent response:
+[ANSWER]
+Emergency Case Decision Agent
+-----
+
+
+
+
+-->Mode Select Agent response:
+[ANSWER]
+The traffic signal should **prioritize Phase-0** immediately due to the presence of confirmed emergency vehicles and its highest congestion level (High). 
+
+### Reasoning:
+1. **Emergency Vehicles Take Precedence**: All phases with emergency vehicles (Phase-0, Phase-2, and Phase-3) must be prioritized over non-emergency phases (Phase-1). 
+2. **Highest Congestion Determines URGENT Action**: Among the phases with emergency vehicles, **Phase-0 has the highest congestion level (High)**, indicating critical traffic conditions that require immediate clearance for the emergency vehicle. This aligns with real-world traffic protocols where emergency vehicles must pass through congested areas swiftly to prevent delays or hazards.
+3. **Optimal Sequence**: While emergency vehicles exist in multiple phases, the system should first address the most urgent scenario—Phase-0—to minimize risks and ensure the emergency vehicle reaches its destination efficiently. Subsequent phases (Phase-2 and Phase-3) can be handled in subsequent cycles once Phase-0 is resolved.
+
+### Decision:
+**Activate Phase-0** to allow the emergency vehicle to proceed through the most congested area while prioritizing safety and efficiency. This response ensures compliance with emergency traffic protocols and minimizes disruption to the overall flow.
+
+*Final Answer: Prioritize Phase-0.*
+[ANSWER]
+{"decision": "Phase-0", "explanation": "Emergency vehicles are present in Phase-0 with the highest congestion level (High), requiring immediate priority to ensure safety and efficient emergency response."}
+-----
+
+
+
+

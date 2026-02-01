@@ -263,9 +263,21 @@ if __name__ == '__main__':
                 append_response_to_file(file_path=_response_txt_file, content=response_plain_text)
 
                 # 将 text 转换为 action
+                # response_dict = json.loads(response[-1]['content'])
+                # decision, explanation = response_dict['decision'], response_dict['explanation']
                 response_dict = json.loads(response[-1]['content'])
-                decision, explanation = response_dict['decision'], response_dict['explanation']
-                action = extract_action(decision) # 决策转换为动作
+                decision = response_dict.get('decision') or response_dict.get('answer')
+
+                # 一直重试直到检测到 decision
+                while not decision:
+                    response = []
+                    for response in concer_case_decision_agent.run(messages=messages):
+                        response_plain_text = typewriter_print(response, response_plain_text)
+                    response_dict = json.loads(response[-1]['content'])
+                    decision = response_dict.get('decision') or response_dict.get('answer')
+
+                explanation = response_dict.get('explanation', '')
+                action = extract_action(decision)
             else:
                 action = rl_action
                 print(f'\n-->Normal Case Agent response:\nRL: {rl_action}')

@@ -1,0 +1,88 @@
+-->Scene Understand Agent response for Scene-0:
+[ANSWER]
+```json
+{
+    "congestion_level": "High",
+    "special_vehicles": [False]
+}
+```
+-----
+
+
+
+
+-->Scene Understand Agent response for Scene-1:
+[ANSWER]
+{
+    "congestion_level": "Low",
+    "special_vehicles": [True, False, False]
+}
+-----
+
+
+
+
+-->Scene Understand Agent response for Scene-2:
+[ANSWER]
+```json
+{
+    "congestion_level": "Low",
+    "special_vehicles": [True]
+}
+```
+-----
+
+
+
+
+-->Scene Understand Agent response for Scene-3:
+[ANSWER]
+{
+    "congestion_level": "Low",
+    "special_vehicles": [False]
+}
+-----
+
+
+
+
+-->Scene Analysis Agent response:
+[ANSWER]
+Special traffic condition
+-----
+
+
+
+
+-->Mode Select Agent response:
+[ANSWER]
+Emergency Case Decision Agent
+-----
+
+
+
+
+-->Mode Select Agent response:
+[ANSWER]
+Based on the current status of each Traffic Phase, the following decision is made:
+
+- **Emergency vehicles detected in Phase-0** (special_vehicles = `[True]`).  
+- **Emergency vehicles detected in Phase-3** (special_vehicles = `[True, False, False]`).  
+
+**Action**:  
+Both Phase-0 and Phase-3 are **prioritized immediately** to ensure safe and efficient passage for emergency vehicles. In practice, the traffic signal will cycle through these phases first (Phase-0 first, followed by Phase-3, as per standard priority sequencing for emergency response), granting extended green time or exclusive control to these phases until the emergency vehicles clear the intersection.  
+
+**Next steps after emergency handling**:  
+Once Phase-0 and Phase-3 have been processed, the traffic signal will optimize the remaining phases (Phase-1 and Phase-2) to minimize congestion. This optimization will be based on real-time congestion metrics (e.g., vehicle density, flow rates) to ensure smooth traffic movement and maximize intersection throughput.  
+
+This decision prioritizes safety for emergency vehicles while maintaining overall traffic efficiency through data-driven phase sequencing.  
+
+**Final Decision**:  
+**Prioritize Phase-0 first, then Phase-3** for emergency vehicles. Proceed with congestion optimization for Phase-1 and Phase-2 afterward.
+[ANSWER]
+{"decision": "Phase-0", "explanation": "Emergency vehicles are detected in Phase-0 (special_vehicles = [True]), so Phase-0 is prioritized to ensure safe passage for emergency vehicles."}
+-----
+
+
+
+

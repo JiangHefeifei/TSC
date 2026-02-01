@@ -1,0 +1,100 @@
+-->Scene Understand Agent response for Scene-0:
+[ANSWER]
+```json
+{
+    "congestion_level": "Low",
+    "special_vehicles": [True, False]
+}
+```
+-----
+
+
+
+
+-->Scene Understand Agent response for Scene-1:
+[ANSWER]
+```json
+{
+    "congestion_level": "Low",
+    "special_vehicles": [False]
+}
+```
+-----
+
+
+
+
+-->Scene Understand Agent response for Scene-2:
+[ANSWER]
+```json
+{
+    "congestion_level": "Low",
+    "special_vehicles": [False]
+}
+```
+-----
+
+
+
+
+-->Scene Understand Agent response for Scene-3:
+[ANSWER]
+```json
+{
+    "congestion_level": "Medium",
+    "special_vehicles": [False]
+}
+```
+-----
+
+
+
+
+-->Scene Analysis Agent response:
+[ANSWER]
+Special traffic condition
+-----
+
+
+
+
+-->Mode Select Agent response:
+[ANSWER]
+Emergency Case Decision Agent
+-----
+
+
+
+
+-->Mode Select Agent response:
+[ANSWER]
+Based on the current status of each Traffic Phase and strict prioritization rules for emergency vehicles:  
+
+**Decision**: **Prioritize Phase-2** for emergency vehicle passage.  
+
+### Why?  
+1. **Emergency Vehicle Presence**:  
+   - Phase-2 has `special_vehicles: [True, False]` → **confirmed emergency vehicle(s) present** (e.g., ambulance/police car with clear identifiers).  
+   - Phase-0, Phase-1, and Phase-3 show `special_vehicles: [False]` → **no emergency vehicles**.  
+
+2. **Rule Compliance**:  
+   - Per protocol, emergency vehicles **always override all phases** when confirmed (even if congestion is low).  
+   - Phase-2’s congestion level (`"Low"`) is irrelevant here—emergency priority supersedes flow optimization.  
+
+3. **No Overlaps**:  
+   - No other phase has emergency vehicles, so there is no conflict to resolve.  
+
+### Action Taken:  
+- **Immediately activate Phase-2** to ensure emergency vehicle passage with minimal delay.  
+- All other phases (0, 1, 3) will remain inactive until Phase-2 completes.  
+
+> ⚠️ **Critical Note**: The `special_vehicles` structure for Phase-2 (`[True, False]`) likely indicates the presence of **at least one emergency vehicle** (e.g., `True` = ambulance, `False` = no fire truck). This is interpreted as **"confirmed emergency vehicles present"** per your rules. If this structure was unintended, please clarify for further precision.  
+
+**Final Signal State**: `Phase-2 (Active) | Phase-0/1/3 (Inactive)`
+[ANSWER]
+{"decision": "Phase-2", "explanation": "Phase-2 has confirmed emergency vehicles present (special_vehicles: [True, False]), which requires immediate prioritization per the rules, and this phase selection is valid within the allowed traffic phase options."}
+-----
+
+
+
+

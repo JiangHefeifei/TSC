@@ -1,0 +1,82 @@
+-->Scene Understand Agent response for Scene-0:
+[ANSWER]
+```json
+{
+    "congestion_level": "Low",
+    "special_vehicles": [False]
+}
+```
+-----
+
+
+
+
+-->Scene Understand Agent response for Scene-1:
+[ANSWER]
+{
+    "congestion_level": "Low",
+    "special_vehicles": [True]
+}
+-----
+
+
+
+
+-->Scene Understand Agent response for Scene-2:
+[ANSWER]
+```json
+{
+    "congestion_level": "Low",
+    "special_vehicles": [True, True, False]
+}
+```
+-----
+
+
+
+
+-->Scene Understand Agent response for Scene-3:
+[ANSWER]
+```json
+{
+    "congestion_level": "High",
+    "special_vehicles": [True]
+}
+```
+-----
+
+
+
+
+-->Scene Analysis Agent response:
+[ANSWER]
+Special traffic condition
+-----
+
+
+
+
+-->Mode Select Agent response:
+[ANSWER]
+Emergency Case Decision Agent
+-----
+
+
+
+
+-->Mode Select Agent response:
+[ANSWER]
+The traffic signal will prioritize **Phase-0** (with two emergency vehicles) first, followed by **Phase-1** and **Phase-3** to ensure swift and safe passage for emergency vehicles. This sequence aligns with operational protocols for emergency vehicle priority, as Phase-0 has the highest number of confirmed emergency vehicles (indicated by `[True, True, False]`), ensuring rapid response while maintaining overall intersection flow efficiency. 
+
+**Rationale**:  
+- Emergency vehicles (ambulances, police, fire trucks) receive immediate priority over all traffic when detected in a phase.  
+- Phase-0 has two emergency vehicles, making it the highest-priority phase.  
+- Phase-1 and Phase-3 each have one emergency vehicle, so they follow Phase-0 in the sequence.  
+- This approach minimizes delay for critical services while adhering to real-time visibility of traffic conditions.
+[ANSWER]
+{"decision": "Phase-0", "explanation": "Phase-0 contains two confirmed emergency vehicles (as indicated by [True, True, False]), which requires immediate priority under emergency vehicle protocols. This decision aligns with the rule to prioritize phases with emergency vehicles and adheres to the valid phase options."}
+-----
+
+
+
+

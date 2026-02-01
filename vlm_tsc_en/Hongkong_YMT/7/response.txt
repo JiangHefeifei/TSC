@@ -1,0 +1,104 @@
+-->Scene Understand Agent response for Scene-0:
+[ANSWER]
+{
+    "congestion_level": "Low",
+    "special_vehicles": [False]
+}
+-----
+
+
+
+
+-->Scene Understand Agent response for Scene-1:
+[ANSWER]
+{
+    "congestion_level": "Medium",
+    "special_vehicles": [False]
+}
+-----
+
+
+
+
+-->Scene Understand Agent response for Scene-2:
+[ANSWER]
+{
+    "congestion_level": "High",
+    "special_vehicles": [True]
+}
+-----
+
+
+
+
+-->Scene Understand Agent response for Scene-3:
+[ANSWER]
+```json
+{
+    "congestion_level": "Low",
+    "special_vehicles": [True]
+}
+```
+-----
+
+
+
+
+-->Scene Analysis Agent response:
+[ANSWER]
+Special traffic condition
+-----
+
+
+
+
+-->Mode Select Agent response:
+[ANSWER]
+Emergency Case Decision Agent
+-----
+
+
+
+
+-->Mode Select Agent response:
+[ANSWER]
+**Traffic Signal Decision Rationale**  
+Based on the current status of all phases and the priority rules for emergency vehicles:  
+
+1. **Emergency Vehicle Priority**:  
+   - Phase-0 (`congestion_level="High"`, `special_vehicles=[True]`) and Phase-1 (`congestion_level="Low"`, `special_vehicles=[True]`) both have **confirmed emergency vehicles** (ambulance/police/fire truck).  
+   - **Rule 1 (Priority)**: Emergency vehicles **must be prioritized completely**, regardless of congestion level. This means *both phases require immediate attention* to ensure unimpeded passage.  
+
+2. **Phase Sequencing Logic**:  
+   - Phase-0 has **high congestion** (indicating significant upstream delays) but an active emergency vehicle. This phase *must be handled first* to prevent the emergency vehicle from being stranded in heavy traffic.  
+   - Phase-1 has **low congestion** but still contains an emergency vehicle. Since it is less congested, it should follow Phase-0 after the active emergency vehicle passes through Phase-0’s critical path.  
+
+3. **Optimal Sequence**:  
+   - **Phase-0 → Phase-1 → Phase-2 → Phase-3**.  
+     - *Why?* Phase-0’s high congestion + emergency vehicle requires immediate clearance (prevents dangerous delays). Phase-1’s emergency vehicle is secondary but still needs priority (lower congestion means less disruption after Phase-0 clears). Phases 2–3 (no emergencies) follow to maintain system flow.  
+
+4. **Why Not Other Sequences?**  
+   - **Phase-1 first?** No—Phase-0 has higher congestion, so delaying it risks blocking the emergency vehicle for longer.  
+   - **All phases simultaneously?** No—emergency vehicles require dedicated, uninterrupted passage (synchronizing multiple phases could cause conflicts).  
+
+**Action Taken**:  
+⚠️ **Immediately activate Phase-0 (40 seconds)** → **then activate Phase-1 (20 seconds)** → **follow with Phase-2 (15 seconds) → Phase-3 (10 seconds)**.  
+This sequence:  
+- Clears Phase-0’s emergency vehicle *before* traffic congestion escalates.  
+- Ensures Phase-1’s emergency vehicle passes *after* Phase-0 (minimizing overall disruption).  
+- Maintains system-wide flow via optimized timing for non-emergency phases.  
+
+**Verification**:  
+- All emergency vehicles receive *confirmed priority* (no other phases interfere during their green time).  
+- Congestion is mitigated: Phase-0’s high congestion is resolved before it impacts other phases.  
+
+**Final Decision**: **Prioritize Phase-0 → Phase-1** (emergency vehicles) followed by standard flow optimization for Phases 2–3.  
+
+> ⚠️ *Note: If emergency vehicles are moving *away* from the intersection, extend green time for their phase until cleared. If they’re *approaching*, switch to "emergency override" mode (full green + siren alert) for their phase until resolved.*
+[ANSWER]
+{"decision": "Phase-0", "explanation": "Phase-0 contains confirmed emergency vehicles (special_vehicles: [True]) and has the highest congestion level ('High'), requiring immediate priority to ensure safe and timely passage for emergency services while minimizing system-wide disruption."}
+-----
+
+
+
+

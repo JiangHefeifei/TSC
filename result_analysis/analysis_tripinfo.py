@@ -13,10 +13,10 @@ from tshub.sumo_tools.analysis_output.tripinfo_analysis import TripInfoAnalysis
 current_file_path = get_abs_path(__file__)
 set_logger(current_file_path('./'), file_log_level="INFO")
 
-METHOD = 'VLM'
-SCENARIO_NAME = 'France_Massy' # Hongkong_YMT, SouthKorea_Songdo, France_Massy
+METHOD = 'vlm_tsc_en/results'
+SCENARIO_NAME = 'Hongkong_YMT' # Hongkong_YMT, SouthKorea_Songdo, France_Massy
 
-tripinfo_file = current_file_path(f"./{METHOD}/{SCENARIO_NAME}/tripinfo.out.xml")
+tripinfo_file = current_file_path(f"../{METHOD}/{SCENARIO_NAME}/tripinfo.out_1.xml")
 tripinfo_parser = TripInfoAnalysis(tripinfo_file)
 
 # 所有车辆一起分析
